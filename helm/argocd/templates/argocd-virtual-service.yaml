@@ -1,0 +1,32 @@
+{{- if .Values.gateway.enabled }}
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: argocd
+  namespace: argocd
+  annotations:
+    "helm.sh/hook": "post-install, post-upgrade"
+    "helm.sh/hook-weight": "3"
+spec:
+  hosts:
+    - {{ .Values.global.domain }}
+  gateways:
+    - istio-system/{{ .Values.gateway.name }}
+  http:
+    - match:
+        - port: 80
+      route:
+        - destination:
+            host: argocd-server.argocd.svc.cluster.local
+            port:
+              number: 80
+    - match:
+        - port: 80
+          uri:
+            prefix: /dex/api/callback
+      route:
+        - destination:
+            host: argocd-dex-server.argocd.svc.cluster.local
+            port:
+              number: 5556
+{{- end }}

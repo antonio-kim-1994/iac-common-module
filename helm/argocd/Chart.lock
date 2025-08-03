@@ -1,0 +1,9 @@
+dependencies:
+- name: argo-cd
+  repository: https://argoproj.github.io/argo-helm
+  version: 7.6.12
+- name: argo-rollouts
+  repository: https://argoproj.github.io/argo-helm
+  version: 2.37.7
+digest: sha256:e9a0a80ab4a190dcfa0469eb57a0e89e87deb66fa3036f807618662e57387bf4
+generated: "2025-05-07T20:25:36.383536+09:00"

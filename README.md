@@ -1,2 +1,2 @@
 # iac-common-module
-AWS Terraform Common module
+Terraform Common Module Repository

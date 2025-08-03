@@ -1,0 +1,8 @@
+# Namespace: istio-system
+apiVersion: v2
+version: 1.0.0
+name: istio
+dependencies:
+  - name: gateway # istio/gateway
+    version: 1.23.2
+    repository: https://istio-release.storage.googleapis.com/charts

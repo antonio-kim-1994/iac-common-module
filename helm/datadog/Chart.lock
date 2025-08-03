@@ -1,0 +1,12 @@
+dependencies:
+- name: datadog
+  repository: https://helm.datadoghq.com
+  version: 3.75.0
+- name: datadog-crds
+  repository: https://helm.datadoghq.com
+  version: 1.7.2
+- name: kube-state-metrics
+  repository: https://prometheus-community.github.io/helm-charts
+  version: 5.29.0
+digest: sha256:da7aa6b38b68c1e3e1e1b57516577f1bb4d4d5f98efdc1b9a61396cc54a0f6bf
+generated: "2025-05-07T22:53:21.306634+09:00"

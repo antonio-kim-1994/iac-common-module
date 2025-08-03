@@ -1,0 +1,35 @@
+{{- $root := . -}}
+{{- if .Values.argoApplication.applications }}
+{{- range $key, $value := .Values.argoApplication.applications }}
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ $value.name }}
+  namespace: argocd
+  annotations:
+    "helm.sh/hook": "post-install, post-upgrade"
+    "helm.sh/hook-weight": "9{{$key}}"
+spec:
+  project: default
+  sources:
+    - repoURL: {{ $root.Values.argoApplication.ecrUrl }}
+      targetRevision: x
+      chart: {{ $root.Values.argoApplication.chart }}
+      helm:
+        valueFiles:
+          - $values/{{ $value.name }}/values.yaml
+    - repoURL: {{ $root.Values.argoApplication.manifestGitUrl }}
+      targetRevision: {{ $value.name }}
+      ref: values
+  destination:
+    namespace: devops
+    server: 'https://kubernetes.default.svc'
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+{{- end }}
+{{- end }}

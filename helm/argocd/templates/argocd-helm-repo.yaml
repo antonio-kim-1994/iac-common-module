@@ -1,0 +1,30 @@
+{{- if .Values.applicationRepository.helm.enabled }}
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: {{ .Values.applicationRepository.helm.externalSecretName }}
+  namespace: argocd
+  annotations:
+    "helm.sh/hook": "post-install, post-upgrade"
+    "helm.sh/hook-weight": "10"
+spec:
+  refreshInterval: {{ .Values.applicationRepository.helm.refreshInterval }}
+  target:
+    name: ecr-oci
+    template:
+      metadata:
+        labels:
+          argocd.argoproj.io/secret-type: repository
+      data:
+        type: helm
+        enableOCI: "true"
+        username: "{{"{{ .username }}"}}"
+        password: "{{"{{ .password }}"}}"
+        url:
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: ECRAuthorizationToken
+          name: ecr
+{{- end }}

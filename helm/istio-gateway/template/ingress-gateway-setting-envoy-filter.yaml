@@ -1,0 +1,12 @@
+apiVersion: telemetry.istio-gateway.io/v1
+kind: Telemetry
+metadata:
+  name: mesh-default
+  namespace: istio-system
+  annotations:
+    "helm.sh/hook": "post-install, post-upgrade"
+    "helm.sh/hook-weight": "1"
+spec:
+  accessLogging:
+    - providers:
+        - name: envoy

@@ -1,0 +1,20 @@
+{{- if .Values.applicationRepository.git.enabled }}
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: {{ .Values.applicationRepository.git.secretName }}-merge
+  namespace: argocd
+  annotations:
+    "helm.sh/hook": "post-install, post-upgrade"
+    "helm.sh/hook-weight": "12"
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: {{ .Values.applicationRepository.secretStoreName }}
+  refreshInterval: 5m
+  target:
+    name: {{ .Values.applicationRepository.git.secretName }}
+    creationPolicy: Merge
+  data:
+{{ .Values.applicationRepository.git.secretProperties | toYaml | indent 4 }}
+{{- end }}
